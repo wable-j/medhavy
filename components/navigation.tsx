@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
-import { Menu, X, Sparkles } from "lucide-react"
+import { Menu, X, Sparkles, Sun, Moon } from "lucide-react"
 import { useModal } from "@/components/modal-provider"
 
 const navLinks = [
@@ -16,15 +17,22 @@ const navLinks = [
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const { openModal } = useModal()
+  const { theme, setTheme } = useTheme()
 
   useEffect(() => {
+    setMounted(true)
     const handleScroll = () => {
       setScrolled(window.scrollY > 20)
     }
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark")
+  }
 
   return (
     <header 
@@ -58,6 +66,23 @@ export function Navigation() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
+          {/* Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="size-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors relative overflow-hidden"
+            aria-label="Toggle theme"
+          >
+            {mounted && (
+              <>
+                <Sun className={`size-5 absolute transition-all duration-300 ${
+                  theme === "dark" ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                }`} />
+                <Moon className={`size-5 absolute transition-all duration-300 ${
+                  theme === "dark" ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                }`} />
+              </>
+            )}
+          </button>
           <Button 
             variant="ghost" 
             className="rounded-full" 
@@ -74,13 +99,32 @@ export function Navigation() {
         </div>
 
         {/* Mobile Menu Button */}
-        <button
-          className="md:hidden size-10 rounded-full bg-muted flex items-center justify-center"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          {/* Mobile Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="size-10 rounded-full bg-muted flex items-center justify-center"
+            aria-label="Toggle theme"
+          >
+            {mounted && (
+              <>
+                <Sun className={`size-5 absolute transition-all duration-300 ${
+                  theme === "dark" ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                }`} />
+                <Moon className={`size-5 absolute transition-all duration-300 ${
+                  theme === "dark" ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                }`} />
+              </>
+            )}
+          </button>
+          <button
+            className="size-10 rounded-full bg-muted flex items-center justify-center"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+          >
+            {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation */}

@@ -68,8 +68,8 @@ export function FeatureSection({
     >
       {eyebrow && (
         <div className="inline-flex items-center gap-2">
-          <div className="h-px w-8 bg-primary/50" />
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+          <div className="h-px w-8 bg-blue-500/50" />
+          <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
             {eyebrow}
           </p>
         </div>
@@ -83,7 +83,7 @@ export function FeatureSection({
       <div className="mt-2">
         <Button 
           variant="outline" 
-          className="rounded-full bg-transparent group hover:bg-primary hover:text-primary-foreground transition-all" 
+          className="rounded-full bg-transparent group hover:bg-blue-600 hover:text-white hover:border-blue-600 dark:hover:bg-blue-500 dark:hover:border-blue-500 border-blue-200 dark:border-blue-800 transition-all" 
           onClick={() => openModal(modalType)}
         >
           <span className="inline-flex items-center gap-2">
@@ -97,7 +97,7 @@ export function FeatureSection({
 
   const image = (
     <div 
-      className={`relative aspect-[4/3] lg:aspect-square rounded-2xl bg-foreground overflow-hidden transition-all duration-700 delay-200 ${
+      className={`relative aspect-[4/3] lg:aspect-square rounded-2xl bg-gradient-to-br from-blue-900 to-blue-950 dark:from-blue-800 dark:to-blue-950 overflow-hidden transition-all duration-700 delay-200 ${
         isVisible 
           ? "opacity-100 translate-x-0" 
           : imagePosition === "left" 
@@ -118,15 +118,15 @@ export function FeatureSection({
       {/* Content placeholder with icon */}
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         {icon && (
-          <div className="text-background/20 mb-4">
+          <div className="text-blue-400/30 mb-4">
             {icon}
           </div>
         )}
-        <div className="text-background/20 text-sm font-medium">Media Content</div>
+        <div className="text-blue-400/30 text-sm font-medium">Media Content</div>
       </div>
 
       {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 to-transparent" />
     </div>
   )
 
